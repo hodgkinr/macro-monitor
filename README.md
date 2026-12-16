@@ -6,13 +6,13 @@ Macro Monitor is a mobile-first dashboard for Treasury yields, precious metals, 
 
 ## What is live
 
-- Treasury par-yield curves, daily changes, maturity history, curve spreads, and a movement heatmap. The published dataset contains three years of official daily observations and refreshes on weekdays.
-- Current federal funds target range, read from the latest Federal Reserve decision statement.
-- Upcoming BEA GDP and PCE releases and FOMC decision dates from official schedules.
+- Treasury par-yield curves with selectable historical comparisons, daily curves, and inspection cursors; daily changes, maturity history, curve spreads, and a movement heatmap. The published dataset contains three years of official daily observations and refreshes on weekdays.
+- Federal Reserve target range and stepped historical changes from the Board's published table.
+- Upcoming BEA GDP and PCE releases, FOMC decisions, and clearly marked expected minutes dates. BLS releases are omitted while the official feed returns 403.
 - Live gold and silver indicative dealer bid quotes and daily history from Standard Bullion.
 - Live Bitcoin and Ethereum prices and history from CoinGecko.
-- An S&P 500 page that identifies the licensing barrier rather than showing cached FRED data or an ETF proxy.
-- A sentiment page that identifies CNN's unavailable feed rather than inventing a value or substituting another index.
+- TradingView-hosted SPY chart widgets with provider attribution; SPY is clearly identified as an S&P 500 tracking ETF, not the index. No underlying quote data is extracted or cached.
+- A clearly identified, independent FearGreedChart score, component and historical series from its documented public API, alongside a link to CNN's original index.
 
 Source availability and current limitations are documented in [`docs/data-sources.md`](docs/data-sources.md).
 

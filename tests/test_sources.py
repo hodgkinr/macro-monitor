@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from macromonitor.calendar import parse_bea_schedule, parse_fed_meetings, parse_fed_target
+from macromonitor.calendar import parse_bea_schedule, parse_bls_ical, parse_fed_meetings, parse_fed_policy_history, parse_fed_target
 from macromonitor.treasury import parse_treasury_xml
 
 
@@ -34,6 +34,50 @@ class SourceParserTests(unittest.TestCase):
         self.assertEqual(events[0]["date"], "2026-12-23")
         self.assertEqual(events[0]["timezone"], "America/New_York")
         self.assertEqual(events[1]["category"], "PCE")
+        self.assertEqual(events[0]["name"], "GDP")
+        self.assertIn("Third Estimate", events[0]["details"])
+
+    def test_bls_ical_extracts_only_requested_releases(self):
+        feed = """BEGIN:VCALENDAR
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270113
+SUMMARY:Consumer Price Index - December 2026
+URL:https://www.bls.gov/news.release/cpi.htm
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270114
+SUMMARY:Other BLS release
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/New_York:20270115T083000
+SUMMARY:Employment Situation for December 2026
+END:VEVENT
+END:VCALENDAR"""
+        events = parse_bls_ical(feed, date(2027, 1, 1))
+        self.assertEqual([e["name"] for e in events], ["CPI", "Employment Situation"])
+        self.assertEqual(events[1]["time"], "8:30 AM")
+        self.assertEqual(events[0]["url"], "https://www.bls.gov/news.release/cpi.htm")
+
+    def test_bls_ical_skips_invalid_calendar_dates(self):
+        feed = """BEGIN:VCALENDAR
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270230
+SUMMARY:Producer Price Index
+END:VEVENT
+END:VCALENDAR"""
+        self.assertEqual(parse_bls_ical(feed, date(2027, 1, 1)), [])
+
+    def test_fed_policy_history_parses_effective_ranges(self):
+        html = '''<a id="2025" name="2025">&nbsp;</a><h4>2025</h4>
+        <table><tr><th>Date</th><th>Increase</th><th>Decrease</th><th>Level (%)</th></tr>
+        <tr><td>December 11</td><td>0</td><td>25</td><td>3.50-3.75</td></tr>
+        <tr><td>January 1</td><td>0</td><td>0</td><td>4.25</td></tr></table>
+        <a id="2024" name="2024">&nbsp;</a><h4>2024</h4>
+        <table><tr><td>December 18</td><td>0</td><td>25</td><td>4.25-4.50</td></tr></table>'''
+        rows = parse_fed_policy_history(html)
+        self.assertEqual(rows[0]["date"], "2024-12-18")
+        self.assertEqual(rows[0]["target"], {"lower": 4.25, "upper": 4.5})
+        self.assertEqual(rows[-1]["target"], {"lower": 3.5, "upper": 3.75})
 
     def test_fed_parser_uses_second_meeting_day(self):
         html = '''<a id="1">2027 FOMC Meetings</a><div class="row fomc-meeting">
@@ -42,6 +86,8 @@ class SourceParserTests(unittest.TestCase):
         events = parse_fed_meetings(html, date(2027, 1, 1))
         self.assertEqual(events[0]["date"], "2027-01-27")
         self.assertEqual(events[0]["time"], "2:00 PM")
+        self.assertEqual(events[1]["category"], "Minutes")
+        self.assertEqual(events[1]["date"], "2027-02-17")
 
     def test_fed_target_parser_accepts_fractional_ranges(self):
         html = "<p>The Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent.</p>"
