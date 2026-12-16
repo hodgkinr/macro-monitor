@@ -64,6 +64,7 @@ test("curve line dash attributes can be reflected in matching legend swatches", 
 test("TradingView embeds initialize on both pages with a provider fallback", () => {
   const app = fs.readFileSync(path.join(root, "assets/app.js"), "utf8");
   assert.match(app, /state\.page==="home"\|\|state\.page==="sp500"\)setupWidgets\(\)/);
+  assert.match(app, /localStorage\.setItem\("theme".*state\.page==="home"\|\|state\.page==="sp500"\)setupWidgets\(\)/);
   assert.match(app, /TradingView is unavailable/);
   assert.match(app, /script\.addEventListener\("error",showFallback/);
   assert.doesNotMatch(app, /const eagerTradingView=tradingView/);
