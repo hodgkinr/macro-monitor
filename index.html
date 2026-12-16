@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f5f7">
+  <meta name="description" content="Understand the markets beyond equities.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Macro Monitor">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <title>Macro Monitor</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Macro Monitor home"><span class="brand-mark">M</span><span>Macro Monitor</span></a>
+    <div class="top-actions"><span id="freshness" class="freshness"><i></i>Checking sources</span><button id="theme-toggle" class="icon-button" type="button" aria-label="Toggle color theme" title="Toggle theme">◐</button></div>
+  </header>
+  <div id="offline-banner" class="offline-banner" hidden>Offline — showing the latest data saved on this device. Some values may be stale.</div>
+  <div class="layout">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#home" data-page="home">Overview</a><a href="#bonds" data-page="bonds">Bonds</a>
+      <a href="#metals" data-page="metals">Metals</a><a href="#crypto" data-page="crypto">Crypto</a>
+      <a href="#sp500" data-page="sp500">S&amp;P 500</a><a href="#policy" data-page="policy">Policy</a>
+      <a href="#sentiment" data-page="sentiment">Sentiment</a><a href="#calendar" data-page="calendar">Calendar</a>
+    </nav>
+    <label class="mobile-nav-label" for="mobile-nav">Page</label>
+    <select id="mobile-nav" class="mobile-nav" aria-label="Choose a page">
+      <option value="home">Overview</option><option value="bonds">Bonds</option><option value="metals">Metals</option><option value="crypto">Crypto</option>
+      <option value="sp500">S&amp;P 500</option><option value="policy">Policy</option><option value="sentiment">Sentiment</option><option value="calendar">Calendar</option>
+    </select>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <footer><span>Understand the markets beyond equities.</span><span>Market data is informational, with source and observation time shown where available.</span></footer>
+  <script src="./assets/app.js" defer></script>
+</body>
+</html>

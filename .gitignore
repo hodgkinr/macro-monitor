@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local secrets and generated data
+.env
+.env.*
+!.env.example
+data/raw/
+data/private/
+data/generated/
+_site/
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/

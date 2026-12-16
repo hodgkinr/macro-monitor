@@ -1,0 +1,71 @@
+name: Refresh data and publish
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 23 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: macro-monitor-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Validate calculations and data parsers
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+
+      - name: Validate JavaScript
+        run: node --check assets/app.js
+
+      - name: Refresh official public data
+        run: python scripts/update_data.py
+
+      - name: Save changed observations
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/treasury.json data/events.json data/policy.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh Treasury and official calendar data"
+            git push
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare static site
+        run: |
+          mkdir -p _site
+          cp index.html manifest.webmanifest service-worker.js _site/
+          cp -R assets data _site/
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
