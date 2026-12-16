@@ -8,7 +8,11 @@ Last updated: 2026-12-16
 - Multiseries charts have visible, interactive legends, with dedicated gold and silver colors. Inspection readouts are visually hidden from document flow until needed, so cursor movement does not move surrounding content. Pointer, touch, and keyboard inspection remain available.
 - Metals gold, silver, relative-performance, and ratio histories all use the selected calendar window. Crypto and sentiment date windows use calendar cutoffs too; sentiment also shows 1D/5D/30D score-point changes.
 - Removed the empty S&P 500 ETF snapshot row while retaining the functional, attributed TradingView SPY widget.
-- Bumped the service-worker shell cache to v4 so updated app assets replace the prior cached shell.
+- Bumped the service-worker shell cache to v5 so updated app assets replace the prior cached shell.
+- Floating chart tooltips show the observation date or maturity, each visible series, exact values, and units. Tooltips stay outside SVG/card clipping, remain within the viewport, and clear when their page is replaced.
+- Axis gutters measure formatted tick labels and adapt to large values while preserving numeric precision.
+- Treasury curve line styles now use long, distinct dash patterns with legend swatches generated from the same style settings; chronological daily colors remain intact.
+- TradingView widgets initialize on the homepage and S&P 500 page after route/theme changes, and show a clear provider fallback if the embed fails.
 
 ## Previously implemented for v1.1
 
@@ -48,6 +52,13 @@ Last updated: 2026-12-16
 - Passed: 17 Python unit tests, four Node chart/PWA tests, JavaScript syntax checks, manifest JSON validation, and `git diff --check`.
 - Browser checks passed on all seven pages at 390 px with no horizontal overflow. All six history windows (1D/5D/10D/30D/90D/1Y) were exercised across Metals, Crypto, Sentiment, and Treasury controls; all three Treasury heatmap spans were checked. Metals chart series stayed synchronized (including the ratio). Mouse and keyboard cursor selection were checked without layout shifts; daily Treasury legends expand in chronological date order with a visible gradient. Dark theme and the TradingView SPY widget rendered.
 - PWA manifest and 192/512 px icons validated. The live site serves the v4 service worker. The pushed workflow refreshed data and its Pages deployment step succeeded; the live overview, Treasury, Metals 5D, and Sentiment pages loaded with fresh source data.
+
+## Corrective chart/widget verification
+
+- Passed: 17 Python unit tests, seven Node chart/PWA tests, JavaScript syntax checks, manifest JSON validation, and `git diff --check`.
+- Browser checks confirmed visible numeric tooltips for single and multiseries charts, keyboard navigation, mobile viewport placement, no axis-label overflow at desktop or mobile widths, and matching Treasury line and legend styles.
+- The homepage mini widget and dedicated S&P 500 widget initialized on route navigation, theme changes, and reload. The embed includes a TradingView link fallback for provider failures.
+- The corrective release bumps the app-shell cache to v5.
 
 ## External limitations
 
