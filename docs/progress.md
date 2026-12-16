@@ -45,9 +45,9 @@ Last updated: 2026-12-16
 
 ## v1.2 verification
 
-- Automated browserless checks, Python unit tests, JavaScript syntax, manifest validation, and whitespace checks are run before release.
-- Browser checks cover all application pages at a 390 px viewport, selected history windows, curve overview/selected/daily modes, interactive legends, pointer and keyboard cursors, dark mode, and mobile horizontal overflow.
-- PWA metadata, required icon sizes, and service-worker cache version are checked before deployment. Production HTTP responses, deployed assets, and the publishing workflow are checked after push.
+- Passed: 17 Python unit tests, four Node chart/PWA tests, JavaScript syntax checks, manifest JSON validation, and `git diff --check`.
+- Browser checks passed on all seven pages at 390 px with no horizontal overflow. All six history windows (1D/5D/10D/30D/90D/1Y) were exercised across Metals, Crypto, Sentiment, and Treasury controls; all three Treasury heatmap spans were checked. Metals chart series stayed synchronized (including the ratio). Mouse and keyboard cursor selection were checked without layout shifts; daily Treasury legends expand in chronological date order with a visible gradient. Dark theme and the TradingView SPY widget rendered.
+- PWA manifest and 192/512 px icons validated. The live site serves the v4 service worker. The pushed workflow refreshed data and its Pages deployment step succeeded; the live overview, Treasury, Metals 5D, and Sentiment pages loaded with fresh source data.
 
 ## External limitations
 
@@ -59,4 +59,4 @@ Last updated: 2026-12-16
 
 ## Current state
 
-M0 source feasibility and calculations: complete for permitted endpoints. M1 Treasury dashboard: v1.2 comparison controls, legends, and cursors implemented. M2 metals: synchronized ratio and date-filtered history windows implemented. M3 crypto: timestamped cursors and calendar-window comparisons implemented. M4 Federal Reserve history and minutes schedule implemented; BLS feed is unavailable. M5 independent API-backed sentiment score, components, history windows, and score changes implemented. M6 workflow/PWA: v4 shell-cache refresh pending release verification. M7 acceptance: automated checks, local browser interactions, production data, deployed assets, and GitHub Pages workflow verification in progress.
+M0 source feasibility and calculations: complete for permitted endpoints. M1 Treasury dashboard: v1.2 comparison controls, legends, and cursors implemented. M2 metals: synchronized ratio and date-filtered history windows implemented. M3 crypto: timestamped cursors and calendar-window comparisons implemented. M4 Federal Reserve history and minutes schedule implemented; BLS feed is unavailable. M5 independent API-backed sentiment score, components, history windows, and score changes implemented. M6 workflow/PWA: v4 shell-cache deployed. M7 acceptance: automated checks, local and live browser interactions, production data, deployed assets, and GitHub Pages workflow verified.
