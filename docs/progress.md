@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-16
 
-## Implemented locally
+## Implemented and published
 
 - Eight-page responsive dashboard with compact mobile navigation, saved light/dark preference, source freshness labels, and chart tooltips.
 - Three years of official Treasury curve data; latest/prior-session overlays, benchmark yields, 1D/5D/10D/30D/90D/1Y basis-point bar comparisons, per-maturity trend table, 5/10/30-session movement heatmap, selected-maturity trends, and 10Y–2Y / 10Y–3M spreads.
@@ -12,6 +12,7 @@ Last updated: 2026-12-16
 - Official BEA GDP/PCE release dates and FOMC decision dates. Event times are identified as New York time.
 - PWA manifest, icons, service worker, app-shell/data caching, and local last-known metals/crypto data for offline use.
 - GitHub Actions workflow for test, source refresh, changed-data commit, and Pages deployment.
+- Public GitHub Pages deployment at https://hodgkinr.github.io/macro-monitor/.
 
 ## Verification completed
 
@@ -21,11 +22,13 @@ Last updated: 2026-12-16
 - 14 deterministic unit tests pass (calculations, missing data, duplicate dates, source parsing, and target-range parsing).
 - JavaScript syntax check and Python compilation pass.
 - Browser rendering inspected at 375, 390, 430, 768, and 1440 pixels. No page-wide horizontal overflow was measured. Bonds filters and mobile heatmap behavior work; live metals and crypto data loaded in-browser.
+- GitHub Actions run 3 completed successfully after enabling Pages with GitHub Actions as the repository source; the public site returns HTTP 200 and loads the dashboard and Treasury observations.
+- Local `git status` is clean and `main` tracks `origin/main`.
 
 ## External limitations
 
-- The local repository has no prior commits; all current work needs its first commit/push and live Pages deployment verification.
-- GitHub Pages workflow permissions/settings must be verified after the first push. Deployment and scheduled workflow success are not claimed yet.
+- The repository was initialized with the Macro Monitor implementation and the first successful public deployment is verified.
+- The workflow refreshes Treasury, calendar, and policy data successfully; weekday scheduled refreshes will continue.
 - CPI/PPI/employment calendar dates are omitted because BLS automated requests returned 403.
 - S&P 500 remains blocked: FRED forbids caching/public redistribution and S&P index redistribution rights were not established.
 - CNN Fear & Greed remains blocked: its undocumented endpoint returned HTTP 418 and redistribution permission is unknown.
@@ -34,4 +37,4 @@ Last updated: 2026-12-16
 
 ## Current state
 
-M0 source feasibility and calculations: complete for permitted endpoints. M1 Treasury dashboard: complete. M2 metals: implemented and browser-verified. M3 crypto: implemented; S&P 500 blocked by rights. M4 official target range and partial calendar: implemented; market-implied expectations await rights confirmation. M5 sentiment: blocked at the source. M6 workflow/PWA: implemented locally; deployment pending. M7 acceptance: awaiting a successful GitHub push, Actions run, and public URL verification.
+M0 source feasibility and calculations: complete for permitted endpoints. M1 Treasury dashboard: complete. M2 metals: implemented and browser-verified. M3 crypto: implemented; S&P 500 blocked by rights. M4 official target range and partial calendar: implemented; market-implied expectations await rights confirmation. M5 sentiment: blocked at the source. M6 workflow/PWA: deployed and verified. M7 acceptance: implementation, tests, public deployment, and live page verified; source-limited sections remain documented.

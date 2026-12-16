@@ -32,7 +32,7 @@ Open `http://localhost:8000/`. The live metals and crypto sections call their pu
 
 The `Refresh data and publish` GitHub Actions workflow runs after pushes to `main`, on weekdays, and through manual workflow dispatch. It validates the project, refreshes permitted public data, preserves last-good data on source errors, and deploys only the static site files to GitHub Pages. The intended URL is <https://hodgkinr.github.io/macro-monitor/>.
 
-The workflow needs Pages publishing enabled for GitHub Actions and the repository's default branch set to `main`. It uses the built-in `GITHUB_TOKEN`; no application secrets are currently required. FRED is excluded because its API terms prohibit caching and redistribution. CoinGecko and Standard Bullion data are requested in the browser with attribution, not committed to the repository.
+GitHub Pages is enabled with GitHub Actions as the publishing source, and the repository's default branch is `main`. The workflow uses the built-in `GITHUB_TOKEN`; no application secrets are currently required. FRED is excluded because its API terms prohibit caching and redistribution. CoinGecko and Standard Bullion data are requested in the browser with attribution, not committed to the repository.
 
 ## PWA installation on iPhone
 
