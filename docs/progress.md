@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-16
 
-## Implemented for v1.1
+## Implemented for v1.2
+
+- Treasury curve charts keep compact interactive legends visible. Comparison labels include the relative trading session and actual date; each comparison has its own line color/style. Daily overlays use an oldest-to-newest color gradient and an expandable dated legend. The default is latest versus a five-session lookback, and the lookback control is hidden for overview mode.
+- Multiseries charts have visible, interactive legends, with dedicated gold and silver colors. Inspection readouts are visually hidden from document flow until needed, so cursor movement does not move surrounding content. Pointer, touch, and keyboard inspection remain available.
+- Metals gold, silver, relative-performance, and ratio histories all use the selected calendar window. Crypto and sentiment date windows use calendar cutoffs too; sentiment also shows 1D/5D/30D score-point changes.
+- Removed the empty S&P 500 ETF snapshot row while retaining the functional, attributed TradingView SPY widget.
+- Bumped the service-worker shell cache to v4 so updated app assets replace the prior cached shell.
+
+## Previously implemented for v1.1
 
 - Treasury comparison controls support overview, latest versus selected, and sampled daily views for 1/5/10/30/90 sessions. Per-page settings and hidden curves are saved locally; dated labels and legend toggles are provided.
 - Dependency-free SVG inspection cursors support hover, tap/drag selection, keyboard navigation, and visible value readouts across time series. Yield changes and heatmap cells include dated source observations and units.
@@ -35,6 +43,12 @@ Last updated: 2026-12-16
 - GitHub Actions run 3 completed successfully after enabling Pages with GitHub Actions as the repository source; the public site returns HTTP 200 and loads the dashboard and Treasury observations.
 - Local `git status` is clean and `main` tracks `origin/main`.
 
+## v1.2 verification
+
+- Automated browserless checks, Python unit tests, JavaScript syntax, manifest validation, and whitespace checks are run before release.
+- Browser checks cover all application pages at a 390 px viewport, selected history windows, curve overview/selected/daily modes, interactive legends, pointer and keyboard cursors, dark mode, and mobile horizontal overflow.
+- PWA metadata, required icon sizes, and service-worker cache version are checked before deployment. Production HTTP responses, deployed assets, and the publishing workflow are checked after push.
+
 ## External limitations
 
 - The repository was initialized with the Macro Monitor implementation and the first successful public deployment is verified.
@@ -45,4 +59,4 @@ Last updated: 2026-12-16
 
 ## Current state
 
-M0 source feasibility and calculations: complete for permitted endpoints. M1 Treasury dashboard: v1.1 controls and cursors implemented. M2 metals: synchronized ratio and consistent history comparisons implemented. M3 crypto: timestamped cursors and no-fill line rendering implemented. M4 Federal Reserve history and minutes schedule implemented; BLS feed is unavailable. M5 independent API-backed sentiment score, components, and history implemented. M6 workflow/PWA: v3 shell-cache refresh deployed successfully. M7 acceptance: automated checks, local browser interactions, production data, deployed assets, and GitHub Pages workflow verified.
+M0 source feasibility and calculations: complete for permitted endpoints. M1 Treasury dashboard: v1.2 comparison controls, legends, and cursors implemented. M2 metals: synchronized ratio and date-filtered history windows implemented. M3 crypto: timestamped cursors and calendar-window comparisons implemented. M4 Federal Reserve history and minutes schedule implemented; BLS feed is unavailable. M5 independent API-backed sentiment score, components, history windows, and score changes implemented. M6 workflow/PWA: v4 shell-cache refresh pending release verification. M7 acceptance: automated checks, local browser interactions, production data, deployed assets, and GitHub Pages workflow verification in progress.

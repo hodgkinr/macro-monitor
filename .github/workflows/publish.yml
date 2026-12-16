@@ -40,6 +40,8 @@ jobs:
         run: |
           node --check assets/app.js
           node --check assets/charting.js
+          node --check service-worker.js
+          node --test tests/test_charting.cjs
 
       - name: Refresh official public data
         run: python scripts/update_data.py
